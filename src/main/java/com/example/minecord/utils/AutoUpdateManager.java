@@ -182,16 +182,7 @@ public class AutoUpdateManager {
             }
 
             JsonArray assets = releaseObj.getAsJsonArray("assets");
-            JsonObject targetAsset = null;
-            for (JsonElement el : assets) {
-                if (!el.isJsonObject()) continue;
-                JsonObject asset = el.getAsJsonObject();
-                String name = asset.has("name") ? asset.get("name").getAsString() : "";
-                if (name.endsWith("-all.jar") || name.endsWith(".jar")) {
-                    targetAsset = asset;
-                    break;
-                }
-            }
+            JsonObject targetAsset = selectLatestJarAsset(assets);
 
             if (targetAsset == null) {
                 return false;
@@ -304,6 +295,35 @@ public class AutoUpdateManager {
         } finally {
             checking.set(false);
         }
+    }
+
+    private static JsonObject selectLatestJarAsset(JsonArray assets) {
+        JsonObject bestAllJar = null;
+        String bestAllUpdatedAt = "";
+        JsonObject bestFallbackJar = null;
+        String bestFallbackUpdatedAt = "";
+
+        for (JsonElement el : assets) {
+            if (!el.isJsonObject()) continue;
+            JsonObject asset = el.getAsJsonObject();
+            String name = asset.has("name") && !asset.get("name").isJsonNull() ? asset.get("name").getAsString() : "";
+            String updatedAt = asset.has("updated_at") && !asset.get("updated_at").isJsonNull()
+                    ? asset.get("updated_at").getAsString()
+                    : "";
+
+            if (name.endsWith("-all.jar")) {
+                if (bestAllJar == null || updatedAt.compareTo(bestAllUpdatedAt) > 0) {
+                    bestAllJar = asset;
+                    bestAllUpdatedAt = updatedAt;
+                }
+            } else if (name.endsWith(".jar")) {
+                if (bestFallbackJar == null || updatedAt.compareTo(bestFallbackUpdatedAt) > 0) {
+                    bestFallbackJar = asset;
+                    bestFallbackUpdatedAt = updatedAt;
+                }
+            }
+        }
+        return bestAllJar != null ? bestAllJar : bestFallbackJar;
     }
 
     private static String computeSha256(File file) {
