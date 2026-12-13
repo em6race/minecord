@@ -16,6 +16,7 @@ import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.inventory.PrepareAnvilEvent;
 import org.bukkit.inventory.AnvilInventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.view.AnvilView;
 
 /**
  * Розважальний та покращувальний режим: Розумне ковадло (Smart Anvil).
@@ -88,8 +89,8 @@ public class SmartAnvilMode implements FunMode, Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onInventoryOpen(InventoryOpenEvent event) {
         if (!enabled) return;
-        if (event.getInventory() instanceof AnvilInventory anvil) {
-            anvil.setMaximumRepairCost(maxRepairCost);
+        if (event.getView() instanceof AnvilView anvilView) {
+            anvilView.setMaximumRepairCost(maxRepairCost);
         }
     }
 
@@ -97,13 +98,13 @@ public class SmartAnvilMode implements FunMode, Listener {
     public void onPrepareAnvil(PrepareAnvilEvent event) {
         if (!enabled) return;
 
-        AnvilInventory anvil = event.getInventory();
-        anvil.setMaximumRepairCost(maxRepairCost);
+        AnvilView anvilView = event.getView();
+        anvilView.setMaximumRepairCost(maxRepairCost);
 
-        int cost = anvil.getRepairCost();
+        int cost = anvilView.getRepairCost();
         if (cost <= 0) return;
 
-        if (showActionBarInfo && event.getView().getPlayer() instanceof Player player) {
+        if (showActionBarInfo && anvilView.getPlayer() instanceof Player player) {
             if (cost >= 40) {
                 if (player.getLevel() >= cost) {
                     player.sendActionBar(LegacyComponentSerializer.legacySection().deserialize(
@@ -121,14 +122,15 @@ public class SmartAnvilMode implements FunMode, Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onInventoryClick(InventoryClickEvent event) {
         if (!enabled) return;
-        if (!(event.getInventory() instanceof AnvilInventory anvil)) return;
+        if (!(event.getInventory() instanceof AnvilInventory)) return;
+        if (!(event.getView() instanceof AnvilView anvilView)) return;
         if (event.getSlotType() != InventoryType.SlotType.RESULT) return;
         if (!(event.getWhoClicked() instanceof Player player)) return;
 
         ItemStack result = event.getCurrentItem();
         if (result == null || result.getType().isAir()) return;
 
-        int cost = anvil.getRepairCost();
+        int cost = anvilView.getRepairCost();
         if (cost <= 0) return;
 
         if (player.getGameMode() != GameMode.CREATIVE) {

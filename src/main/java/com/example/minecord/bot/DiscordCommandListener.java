@@ -28,7 +28,8 @@ public class DiscordCommandListener extends ListenerAdapter {
             org.bukkit.Statistic.FLY_ONE_CM, org.bukkit.Statistic.MINECART_ONE_CM, org.bukkit.Statistic.HORSE_ONE_CM,
             org.bukkit.Statistic.PIG_ONE_CM, org.bukkit.Statistic.BOAT_ONE_CM, org.bukkit.Statistic.AVIATE_ONE_CM,
             org.bukkit.Statistic.CLIMB_ONE_CM, org.bukkit.Statistic.FALL_ONE_CM, org.bukkit.Statistic.WALK_ON_WATER_ONE_CM,
-            org.bukkit.Statistic.WALK_UNDER_WATER_ONE_CM, org.bukkit.Statistic.CROUCH_ONE_CM, org.bukkit.Statistic.STRIDER_ONE_CM
+            org.bukkit.Statistic.WALK_UNDER_WATER_ONE_CM, org.bukkit.Statistic.CROUCH_ONE_CM, org.bukkit.Statistic.STRIDER_ONE_CM,
+            org.bukkit.Statistic.HAPPY_GHAST_ONE_CM, org.bukkit.Statistic.NAUTILUS_ONE_CM
     };
     private static final double ALLOCATED_CORES = detectAllocatedCpuCores();
 

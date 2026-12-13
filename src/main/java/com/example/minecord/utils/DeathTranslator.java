@@ -55,6 +55,7 @@ public class DeathTranslator {
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Glow Squid") + "\\b", "Сяйний кальмар"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Happy Ghast") + "\\b", "Щасливий ґаст"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Minecart with Hopper") + "\\b", "Вагонетка з лійкою"));
+        mobRules.add(new TranslationRule("\\b" + Pattern.quote("Ice Ball") + "\\b", "Льодяна куля"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Iron Golem") + "\\b", "Залізний ґолем"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Item Display") + "\\b", "Предметний дисплей"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Item Frame") + "\\b", "Рамка для предметів"));
@@ -180,6 +181,7 @@ public class DeathTranslator {
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Fireball") + "\\b", "Вогняна куля"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Fox") + "\\b", "Лисиця"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Frog") + "\\b", "Жаба"));
+        mobRules.add(new TranslationRule("\\b" + Pattern.quote("Frostbite") + "\\b", "Заморозень"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Ghast") + "\\b", "Ґаст"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Giant") + "\\b", "Велетень"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Goat") + "\\b", "Коза"));
@@ -236,7 +238,7 @@ public class DeathTranslator {
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Zoglin") + "\\b", "Зоґлін"));
         mobRules.add(new TranslationRule("\\b" + Pattern.quote("Zombie") + "\\b", "Зомбі"));
 
-        // --- death message rules from uk_ua.json (Minecraft 26.3) ---
+        // --- death message rules from uk_ua.json (Minecraft 26.4) ---
         // Note: .item rules are placed BEFORE their non-.item counterparts so "using/with ..." matches first!
         // death.attack.anvil
         rules.add(new TranslationRule("^(.*?) was squashed by a falling anvil$", "$1 розчавлено падучим ковадлом"));
@@ -453,7 +455,8 @@ public class DeathTranslator {
     }
 
     private static void initSlovakRules() {
-        // --- Slovak mob names (Minecraft 26.3) ---
+        // --- Slovak mob names (Minecraft 26.4) ---
+        skMobRules.add(new TranslationRule("\\b" + Pattern.quote("Ice Ball") + "\\b", "Ľadová guľa"));
         skMobRules.add(new TranslationRule("\\b" + Pattern.quote("Poplar Boat with Chest") + "\\b", "Topoľový čln s truhlicou"));
         skMobRules.add(new TranslationRule("\\b" + Pattern.quote("Poplar Boat") + "\\b", "Topoľový čln"));
         skMobRules.add(new TranslationRule("\\b" + Pattern.quote("Camel Husk") + "\\b", "Vysušená ťava"));
@@ -491,10 +494,11 @@ public class DeathTranslator {
         skMobRules.add(new TranslationRule("\\b" + Pattern.quote("Bogged") + "\\b", "Zablatok"));
         skMobRules.add(new TranslationRule("\\b" + Pattern.quote("Creaking") + "\\b", "Vŕzgavec"));
         skMobRules.add(new TranslationRule("\\b" + Pattern.quote("Parched") + "\\b", "Vyprahnutec"));
+        skMobRules.add(new TranslationRule("\\b" + Pattern.quote("Frostbite") + "\\b", "Omrzliak"));
         skMobRules.add(new TranslationRule("\\b" + Pattern.quote("Nautilus") + "\\b", "Lodienka"));
         skMobRules.add(new TranslationRule("\\b" + Pattern.quote("Cushion") + "\\b", "Vankúš"));
 
-        // --- Slovak death templates (Minecraft 26.3) ---
+        // --- Slovak death templates (Minecraft 26.4) ---
         skRules.add(new TranslationRule("^(.*?) was slain by (.*?) using (.*?)$", "$1 bol zabitý hráčom/tvorom $2 pomocou $3"));
         skRules.add(new TranslationRule("^(.*?) was slain by (.*?)$", "$1 bol zabitý hráčom/tvorom $2"));
         skRules.add(new TranslationRule("^(.*?) was shot by (.*?) using (.*?)$", "$1 bol zastrelený $2 pomocou $3"));

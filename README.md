@@ -2,12 +2,12 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Lines_of_Code-14.2k-blue?style=flat-square&logo=java&logoColor=white" alt="Lines of Code">
-  <img src="https://img.shields.io/badge/Platform-Paper%20%2F%20Purpur%2026.2%2B-orange?style=flat-square&logo=minecraft&logoColor=white" alt="Platform">
+  <img src="https://img.shields.io/badge/Platform-Paper%20%2F%20Purpur%2026.4%2B-orange?style=flat-square&logo=minecraft&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License">
 </p>
 
 <p align="center">
-  <b>Advanced Minecraft & Discord Integration Plugin (Paper / Purpur 26.2+)</b><br>
+  <b>Advanced Minecraft & Discord Integration Plugin (Paper / Purpur 26.4+)</b><br>
   <a href="#-українська">🇺🇦 Українська версія</a> • <a href="#-english">🇬🇧 English version</a>
 </p>
 
@@ -15,7 +15,7 @@
 
 # 🇺🇦 Українська
 
-**MineCord** — високопродуктивний багатофункціональний серверний плагін для Minecraft (Paper / Purpur 26.2+), який забезпечує безшовну двосторонню інтеграцію сервера з Discord, автоматизує адміністрування, покращує взаємодію гравців та розширює стандартні ігрові механіки.
+**MineCord** — високопродуктивний багатофункціональний серверний плагін для Minecraft (Paper / Purpur 26.4+), який забезпечує безшовну двосторонню інтеграцію сервера з Discord, автоматизує адміністрування, покращує взаємодію гравців та розширює стандартні ігрові механіки.
 
 ## 🚀 Основний функціонал
 
@@ -262,7 +262,7 @@ MineCord має потужну багатомовну систему з можл
 
 # 🇬🇧 English
 
-**MineCord** is a high-performance, feature-rich Minecraft server plugin for Paper / Purpur (26.2+) that provides seamless two-way Discord integration, automates server administration, enhances player communication, and extends core gameplay mechanics.
+**MineCord** is a high-performance, feature-rich Minecraft server plugin for Paper / Purpur (26.4+) that provides seamless two-way Discord integration, automates server administration, enhances player communication, and extends core gameplay mechanics.
 
 ## 🚀 Key Features
 
@@ -507,7 +507,7 @@ A comprehensive nocturnal apocalypse featuring dangerous hordes, aerial bombers,
 
 ## ⚙️ Installation & Setup / Встановлення
 
-1. Download the latest `MineCord-1.0-26.2-all.jar` from GitHub **Releases** or GitHub **Actions** (latest successful build).
+1. Download the latest `MineCord-1.0-26.4-all.jar` from GitHub **Releases** or GitHub **Actions** (latest successful build).
 2. Place the jar file in your server's `plugins/` directory.
 3. Start or restart the server to generate `plugins/MineCord/config.yml`.
 4. Configure `config.yml`:
@@ -521,6 +521,6 @@ A comprehensive nocturnal apocalypse featuring dangerous hordes, aerial bombers,
 ---
 
 ## 🛠️ Requirements / Вимоги
-* **Server Software**: Paper, Purpur, or compatible forks (26.2+).
-* **Java Runtime**: Java 21 or newer (fully supports Java 25).
-* **Build System**: Gradle 8.x + ShadowJar.
+* **Server Software**: Paper, Purpur, or compatible forks (26.4+).
+* **Java Runtime**: Java 25 or newer.
+* **Build System**: Gradle 9.x + Shadow 9.x.

@@ -9,7 +9,7 @@ public class AdvancementTranslator {
     private static final Map<String, String> skTranslations = new HashMap<>();
 
     static {
-        // ==================== ENGLISH (en - Minecraft 26.3) ====================
+        // ==================== ENGLISH (en - Minecraft 26.4) ====================
         // --- story ---
         enTranslations.put("story/root", "Minecraft");
         enTranslations.put("story/mine_stone", "Stone Age");
@@ -111,6 +111,7 @@ public class AdvancementTranslator {
         enTranslations.put("adventure/crafters_crafting_crafters", "Crafters Crafting Crafters");
         enTranslations.put("adventure/blowback", "Blowback");
         enTranslations.put("adventure/brush_armadillo", "Isn't It Scute?");
+        enTranslations.put("adventure/what_goes_around_comes_around", "What Goes Around Comes Around");
         // --- husbandry ---
         enTranslations.put("husbandry/root", "Husbandry");
         enTranslations.put("husbandry/plant_seed", "A Seedy Place");
@@ -146,7 +147,7 @@ public class AdvancementTranslator {
         enTranslations.put("husbandry/remove_wolf_armor", "Shear Brilliance");
         enTranslations.put("husbandry/place_dried_ghast_in_water", "Stay Hydrated!");
 
-        // ==================== UKRAINIAN (uk - Minecraft 26.3) ====================
+        // ==================== UKRAINIAN (uk - Minecraft 26.4) ====================
         // --- story ---
         ukTranslations.put("story/root", "Minecraft");
         ukTranslations.put("story/mine_stone", "Кам'яна доба");
@@ -248,6 +249,7 @@ public class AdvancementTranslator {
         ukTranslations.put("adventure/crafters_crafting_crafters", "Нескінченний цикл");
         ukTranslations.put("adventure/blowback", "Як вітром здуло");
         ukTranslations.put("adventure/brush_armadillo", "Який щитрий");
+        ukTranslations.put("adventure/what_goes_around_comes_around", "Що посієш — те й пожнеш");
         // --- husbandry ---
         ukTranslations.put("husbandry/root", "Сільське господарство");
         ukTranslations.put("husbandry/plant_seed", "Магія чорнозему");
@@ -283,7 +285,7 @@ public class AdvancementTranslator {
         ukTranslations.put("husbandry/remove_wolf_armor", "Філігранно");
         ukTranslations.put("husbandry/place_dried_ghast_in_water", "Час освіжитися!");
 
-        // ==================== SLOVAK (sk - Minecraft 26.3) ====================
+        // ==================== SLOVAK (sk - Minecraft 26.4) ====================
         // --- story ---
         skTranslations.put("story/root", "Minecraft");
         skTranslations.put("story/mine_stone", "Doba kamenná");
@@ -385,6 +387,7 @@ public class AdvancementTranslator {
         skTranslations.put("adventure/crafters_crafting_crafters", "Nekonečný cyklus");
         skTranslations.put("adventure/blowback", "Odfúknutý");
         skTranslations.put("adventure/brush_armadillo", "Očistený pásavec");
+        skTranslations.put("adventure/what_goes_around_comes_around", "Ako sa do hory volá, tak sa z hory ozýva");
         // --- husbandry ---
         skTranslations.put("husbandry/root", "Poľnohospodárstvo");
         skTranslations.put("husbandry/plant_seed", "Semienkové miesto");

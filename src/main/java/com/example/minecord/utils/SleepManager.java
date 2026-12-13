@@ -41,7 +41,7 @@ public class SleepManager implements Listener {
         // Disable vanilla sleep skipping by setting the gamerule very high so our custom system has full control
         for (World world : Bukkit.getWorlds()) {
             if (world.getEnvironment() == World.Environment.NORMAL) {
-                world.setGameRule(org.bukkit.GameRule.PLAYERS_SLEEPING_PERCENTAGE, 101);
+                world.setGameRule(org.bukkit.GameRules.PLAYERS_SLEEPING_PERCENTAGE, 101);
             }
         }
 
@@ -70,9 +70,9 @@ public class SleepManager implements Listener {
     private void restoreVanillaGamerule() {
         for (World world : Bukkit.getWorlds()) {
             if (world.getEnvironment() == World.Environment.NORMAL) {
-                Integer current = world.getGameRuleValue(org.bukkit.GameRule.PLAYERS_SLEEPING_PERCENTAGE);
+                Integer current = world.getGameRuleValue(org.bukkit.GameRules.PLAYERS_SLEEPING_PERCENTAGE);
                 if (current != null && current > 100) {
-                    world.setGameRule(org.bukkit.GameRule.PLAYERS_SLEEPING_PERCENTAGE, 100);
+                    world.setGameRule(org.bukkit.GameRules.PLAYERS_SLEEPING_PERCENTAGE, 100);
                 }
             }
         }

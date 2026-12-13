@@ -110,11 +110,7 @@ public class BloodmoonMode implements FunMode, Listener {
     }
 
     private void initParticle() {
-        try {
-            this.redParticle = Particle.valueOf("DUST");
-        } catch (IllegalArgumentException e) {
-            this.redParticle = Particle.REDSTONE;
-        }
+        this.redParticle = Particle.DUST;
         this.redDustOptions = new Particle.DustOptions(Color.fromRGB(220, 20, 20), 1.2f);
     }
 
@@ -643,7 +639,7 @@ public class BloodmoonMode implements FunMode, Listener {
                     Location bLoc = entity.getLocation();
                     World bWorld = bLoc.getWorld();
                     if (bWorld != null) {
-                        bWorld.spawnParticle(Particle.SMOKE_LARGE, bLoc.clone().add(0, 1, 0), 70, 0.8, 1.2, 0.8, 0.08);
+                        bWorld.spawnParticle(Particle.LARGE_SMOKE, bLoc.clone().add(0, 1, 0), 70, 0.8, 1.2, 0.8, 0.08);
                         if (redDustOptions != null) {
                             bWorld.spawnParticle(redParticle, bLoc.clone().add(0, 1, 0), 50, 0.8, 1.2, 0.8, redDustOptions);
                         }
@@ -668,8 +664,8 @@ public class BloodmoonMode implements FunMode, Listener {
                 pdc.remove(mobKey);
 
                 // 4. Зняти всі бойові бафи та ефекти підсвічування
-                entity.removePotionEffect(PotionEffectType.INCREASE_DAMAGE);
-                entity.removePotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
+                entity.removePotionEffect(PotionEffectType.STRENGTH);
+                entity.removePotionEffect(PotionEffectType.RESISTANCE);
                 entity.removePotionEffect(PotionEffectType.SPEED);
                 entity.removePotionEffect(PotionEffectType.FIRE_RESISTANCE);
                 entity.removePotionEffect(PotionEffectType.REGENERATION);
@@ -678,11 +674,11 @@ public class BloodmoonMode implements FunMode, Listener {
                 entity.removePotionEffect(PotionEffectType.GLOWING);
 
                 // 5. Повернути стандартні ванільні параметри здоров'я та радіусу агро
-                AttributeInstance follow = entity.getAttribute(Attribute.GENERIC_FOLLOW_RANGE);
+                AttributeInstance follow = entity.getAttribute(Attribute.FOLLOW_RANGE);
                 if (follow != null) {
                     follow.setBaseValue(16.0);
                 }
-                AttributeInstance maxHpAttr = entity.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+                AttributeInstance maxHpAttr = entity.getAttribute(Attribute.MAX_HEALTH);
                 if (maxHpAttr != null) {
                     maxHpAttr.setBaseValue(20.0);
                 }
@@ -708,7 +704,7 @@ public class BloodmoonMode implements FunMode, Listener {
                 if (entity instanceof Creeper creeper) {
                     creeper.setPowered(false);
                     creeper.setMaxFuseTicks(30);
-                    AttributeInstance spd = creeper.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
+                    AttributeInstance spd = creeper.getAttribute(Attribute.MOVEMENT_SPEED);
                     if (spd != null) {
                         spd.setBaseValue(0.25);
                     }
@@ -716,7 +712,7 @@ public class BloodmoonMode implements FunMode, Listener {
 
                 // 8. Легкий димок розвіювання темряви
                 Location loc = entity.getLocation();
-                world.spawnParticle(Particle.SMOKE_LARGE, loc.clone().add(0, 0.8, 0), 4, 0.2, 0.3, 0.2, 0.02);
+                world.spawnParticle(Particle.LARGE_SMOKE, loc.clone().add(0, 0.8, 0), 4, 0.2, 0.3, 0.2, 0.02);
 
                 count++;
             }
@@ -1120,7 +1116,7 @@ public class BloodmoonMode implements FunMode, Listener {
             if (entity instanceof Monster monster) {
                 buffMonster(monster, currentTier);
                 monster.setTarget(player);
-                AttributeInstance followAttr = monster.getAttribute(Attribute.GENERIC_FOLLOW_RANGE);
+                AttributeInstance followAttr = monster.getAttribute(Attribute.FOLLOW_RANGE);
                 if (followAttr != null) {
                     followAttr.setBaseValue(40.0);
                 }
@@ -1204,7 +1200,7 @@ public class BloodmoonMode implements FunMode, Listener {
             boss.setRemoveWhenFarAway(false);
             boss.setTarget(player);
 
-            AttributeInstance followAttr = boss.getAttribute(Attribute.GENERIC_FOLLOW_RANGE);
+            AttributeInstance followAttr = boss.getAttribute(Attribute.FOLLOW_RANGE);
             if (followAttr != null) {
                 followAttr.setBaseValue(64.0);
             }
@@ -1219,7 +1215,7 @@ public class BloodmoonMode implements FunMode, Listener {
             } else {
                 bossHp = 120.0;
             }
-            AttributeInstance hpAttr = boss.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+            AttributeInstance hpAttr = boss.getAttribute(Attribute.MAX_HEALTH);
             if (hpAttr != null) {
                 hpAttr.setBaseValue(bossHp);
                 boss.setHealth(bossHp);
@@ -1230,7 +1226,7 @@ public class BloodmoonMode implements FunMode, Listener {
 
             int bDuration = (durationMinutes + 5) * 60 * 20;
             boss.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, bDuration, speedAmp, false, false));
-            boss.addPotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, bDuration, strAmp, false, false));
+            boss.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, bDuration, strAmp, false, false));
             boss.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, bDuration, 0, false, false));
             if (currentTier.getLevel() >= 4) {
                 // Титан Хаосу (Рівень 4): посилена регенерація краща за 3-го боса та Візера (Регенерація III, ~1.66 HP/сек)
@@ -1251,44 +1247,44 @@ public class BloodmoonMode implements FunMode, Listener {
 
                 if (currentTier.getLevel() >= 4) {
                     ItemStack helm = new ItemStack(Material.NETHERITE_HELMET);
-                    helm.addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 1);
+                    helm.addEnchantment(Enchantment.PROTECTION, 1);
                     eq.setHelmet(helm);
 
                     ItemStack chest = new ItemStack(Material.NETHERITE_CHESTPLATE);
-                    chest.addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 1);
+                    chest.addEnchantment(Enchantment.PROTECTION, 1);
                     eq.setChestplate(chest);
 
                     ItemStack legs = new ItemStack(Material.NETHERITE_LEGGINGS);
-                    legs.addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 1);
+                    legs.addEnchantment(Enchantment.PROTECTION, 1);
                     eq.setLeggings(legs);
 
                     ItemStack boots = new ItemStack(Material.NETHERITE_BOOTS);
-                    boots.addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 1);
+                    boots.addEnchantment(Enchantment.PROTECTION, 1);
                     eq.setBoots(boots);
 
                     ItemStack weapon = new ItemStack(Material.NETHERITE_SWORD);
-                    weapon.addEnchantment(Enchantment.DAMAGE_ALL, 3);
+                    weapon.addEnchantment(Enchantment.SHARPNESS, 3);
                     weapon.addEnchantment(Enchantment.FIRE_ASPECT, 1);
                     eq.setItemInMainHand(weapon);
                 } else if (currentTier.getLevel() == 3) {
                     ItemStack helm = new ItemStack(Material.DIAMOND_HELMET);
-                    helm.addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 1);
+                    helm.addEnchantment(Enchantment.PROTECTION, 1);
                     eq.setHelmet(helm);
 
                     ItemStack chest = new ItemStack(Material.DIAMOND_CHESTPLATE);
-                    chest.addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 1);
+                    chest.addEnchantment(Enchantment.PROTECTION, 1);
                     eq.setChestplate(chest);
 
                     ItemStack legs = new ItemStack(Material.DIAMOND_LEGGINGS);
-                    legs.addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 1);
+                    legs.addEnchantment(Enchantment.PROTECTION, 1);
                     eq.setLeggings(legs);
 
                     ItemStack boots = new ItemStack(Material.DIAMOND_BOOTS);
-                    boots.addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 1);
+                    boots.addEnchantment(Enchantment.PROTECTION, 1);
                     eq.setBoots(boots);
 
                     ItemStack weapon = new ItemStack(Material.NETHERITE_SWORD);
-                    weapon.addEnchantment(Enchantment.DAMAGE_ALL, 2);
+                    weapon.addEnchantment(Enchantment.SHARPNESS, 2);
                     eq.setItemInMainHand(weapon);
                 } else if (currentTier.getLevel() == 2) {
                     eq.setHelmet(new ItemStack(Material.DIAMOND_HELMET));
@@ -1297,7 +1293,7 @@ public class BloodmoonMode implements FunMode, Listener {
                     eq.setBoots(new ItemStack(Material.DIAMOND_BOOTS));
 
                     ItemStack weapon = new ItemStack(Material.DIAMOND_SWORD);
-                    weapon.addEnchantment(Enchantment.DAMAGE_ALL, 1);
+                    weapon.addEnchantment(Enchantment.SHARPNESS, 1);
                     eq.setItemInMainHand(weapon);
                 } else {
                     eq.setHelmet(new ItemStack(Material.IRON_HELMET));
@@ -1305,7 +1301,7 @@ public class BloodmoonMode implements FunMode, Listener {
                     eq.setLeggings(new ItemStack(Material.IRON_LEGGINGS));
                     eq.setBoots(new ItemStack(Material.IRON_BOOTS));
                     ItemStack weapon = new ItemStack(Material.IRON_SWORD);
-                    weapon.addEnchantment(Enchantment.DAMAGE_ALL, 1);
+                    weapon.addEnchantment(Enchantment.SHARPNESS, 1);
                     eq.setItemInMainHand(weapon);
                 }
             }
@@ -1345,7 +1341,7 @@ public class BloodmoonMode implements FunMode, Listener {
         PersistentDataContainer pdc = monster.getPersistentDataContainer();
         pdc.set(mobKey, PersistentDataType.BYTE, (byte) tier.getLevel());
 
-        AttributeInstance hp = monster.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance hp = monster.getAttribute(Attribute.MAX_HEALTH);
         if (hp != null) {
             double newHp = hp.getBaseValue() * tier.getHealthMultiplier();
             hp.setBaseValue(newHp);
@@ -1360,7 +1356,7 @@ public class BloodmoonMode implements FunMode, Listener {
                 creeper.setPowered(true);
             }
             if (tier.getSpeedLevel() > 0) {
-                AttributeInstance spd = creeper.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
+                AttributeInstance spd = creeper.getAttribute(Attribute.MOVEMENT_SPEED);
                 if (spd != null) {
                     spd.setBaseValue(spd.getBaseValue() * (1.0 + 0.18 * tier.getSpeedLevel()));
                 }
@@ -1374,10 +1370,10 @@ public class BloodmoonMode implements FunMode, Listener {
             monster.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, effectDurationTicks, tier.getSpeedLevel() - 1, false, false));
         }
         if (tier.getStrengthLevel() > 0) {
-            monster.addPotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, effectDurationTicks, tier.getStrengthLevel() - 1, false, false));
+            monster.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, effectDurationTicks, tier.getStrengthLevel() - 1, false, false));
         }
         if (tier.getResistanceLevel() > 0) {
-            monster.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, effectDurationTicks, tier.getResistanceLevel() - 1, false, false));
+            monster.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, effectDurationTicks, tier.getResistanceLevel() - 1, false, false));
         }
 
         // Екіпірування бронею (тільки людиноподібні моби: зомбі, скелети, пігліни)
@@ -1402,12 +1398,12 @@ public class BloodmoonMode implements FunMode, Listener {
                     eq.setBoots(new ItemStack(Material.NETHERITE_BOOTS));
                     if (monster instanceof Skeleton) {
                         ItemStack bow = new ItemStack(Material.BOW);
-                        bow.addEnchantment(Enchantment.ARROW_FIRE, 1);
-                        bow.addEnchantment(Enchantment.ARROW_DAMAGE, 3);
+                        bow.addEnchantment(Enchantment.FLAME, 1);
+                        bow.addEnchantment(Enchantment.POWER, 3);
                         eq.setItemInMainHand(bow);
                     } else {
                         ItemStack sword = new ItemStack(Material.NETHERITE_SWORD);
-                        sword.addEnchantment(Enchantment.DAMAGE_ALL, 3);
+                        sword.addEnchantment(Enchantment.SHARPNESS, 3);
                         sword.addEnchantment(Enchantment.FIRE_ASPECT, 1);
                         eq.setItemInMainHand(sword);
                     }
@@ -1420,11 +1416,11 @@ public class BloodmoonMode implements FunMode, Listener {
                     eq.setBoots(new ItemStack(Material.DIAMOND_BOOTS));
                     if (monster instanceof Skeleton) {
                         ItemStack bow = new ItemStack(Material.BOW);
-                        bow.addEnchantment(Enchantment.ARROW_DAMAGE, 2);
+                        bow.addEnchantment(Enchantment.POWER, 2);
                         eq.setItemInMainHand(bow);
                     } else {
                         ItemStack sword = new ItemStack(Material.DIAMOND_SWORD);
-                        sword.addEnchantment(Enchantment.DAMAGE_ALL, 2);
+                        sword.addEnchantment(Enchantment.SHARPNESS, 2);
                         eq.setItemInMainHand(sword);
                     }
                 } else if (tier.getLevel() == 2) {
@@ -1435,11 +1431,11 @@ public class BloodmoonMode implements FunMode, Listener {
                     eq.setBoots(new ItemStack(Material.IRON_BOOTS));
                     if (monster instanceof Skeleton) {
                         ItemStack bow = new ItemStack(Material.BOW);
-                        bow.addEnchantment(Enchantment.ARROW_DAMAGE, 1);
+                        bow.addEnchantment(Enchantment.POWER, 1);
                         eq.setItemInMainHand(bow);
                     } else {
                         ItemStack sword = new ItemStack(Material.IRON_SWORD);
-                        sword.addEnchantment(Enchantment.DAMAGE_ALL, 2);
+                        sword.addEnchantment(Enchantment.SHARPNESS, 2);
                         eq.setItemInMainHand(sword);
                     }
                 } else {
@@ -1450,7 +1446,7 @@ public class BloodmoonMode implements FunMode, Listener {
                         eq.setItemInMainHand(new ItemStack(Material.BOW));
                     } else {
                         ItemStack sword = new ItemStack(Material.IRON_SWORD);
-                        sword.addEnchantment(Enchantment.DAMAGE_ALL, 1);
+                        sword.addEnchantment(Enchantment.SHARPNESS, 1);
                         eq.setItemInMainHand(sword);
                     }
                 }
@@ -1503,13 +1499,13 @@ public class BloodmoonMode implements FunMode, Listener {
         phantom.setCustomNameVisible(true);
 
         double baseHp = 20.0 * tier.getHealthMultiplier();
-        AttributeInstance hpAttr = phantom.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance hpAttr = phantom.getAttribute(Attribute.MAX_HEALTH);
         if (hpAttr != null) {
             hpAttr.setBaseValue(baseHp);
             phantom.setHealth(baseHp);
         }
 
-        AttributeInstance followAttr = phantom.getAttribute(Attribute.GENERIC_FOLLOW_RANGE);
+        AttributeInstance followAttr = phantom.getAttribute(Attribute.FOLLOW_RANGE);
         if (followAttr != null) {
             followAttr.setBaseValue(48.0);
         }
@@ -1566,7 +1562,7 @@ public class BloodmoonMode implements FunMode, Listener {
         creeper.setExplosionRadius(explosionRadius);
         creeper.setMaxFuseTicks(maxFuse);
 
-        AttributeInstance cHp = creeper.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance cHp = creeper.getAttribute(Attribute.MAX_HEALTH);
         if (cHp != null) {
             double newHp = cHp.getBaseValue() * tier.getHealthMultiplier();
             cHp.setBaseValue(newHp);
@@ -1591,7 +1587,7 @@ public class BloodmoonMode implements FunMode, Listener {
 
         world.playSound(loc, Sound.ENTITY_PHANTOM_SWOOP, 1.5f, 0.6f);
         world.playSound(loc, Sound.ENTITY_CREEPER_PRIMED, 1.0f, 1.2f);
-        world.spawnParticle(Particle.SMOKE_LARGE, loc, 15, 0.5, 0.5, 0.5, 0.05);
+        world.spawnParticle(Particle.LARGE_SMOKE, loc, 15, 0.5, 0.5, 0.5, 0.05);
     }
 
     private void startBomberTask() {
@@ -1711,7 +1707,7 @@ public class BloodmoonMode implements FunMode, Listener {
             phantom.remove();
         }
 
-        world.spawnParticle(Particle.EXPLOSION_LARGE, loc, 3, 0.5, 0.5, 0.5, 0.1);
+        world.spawnParticle(Particle.EXPLOSION, loc, 3, 0.5, 0.5, 0.5, 0.1);
         world.playSound(loc, Sound.ENTITY_GENERIC_EXPLODE, 2.0f, 0.9f);
     }
 
@@ -1968,6 +1964,8 @@ public class BloodmoonMode implements FunMode, Listener {
         // Захист від ферм мобів: спавнери, розмноження чешуйниць, поділ слаймів НЕ беруть участі у Кривавому Місяці!
         CreatureSpawnEvent.SpawnReason reason = event.getSpawnReason();
         if (reason == CreatureSpawnEvent.SpawnReason.SPAWNER
+                || reason == CreatureSpawnEvent.SpawnReason.TRIAL_SPAWNER
+                || reason == CreatureSpawnEvent.SpawnReason.OMINOUS_ITEM_SPAWNER
                 || reason == CreatureSpawnEvent.SpawnReason.SPAWNER_EGG
                 || reason == CreatureSpawnEvent.SpawnReason.SLIME_SPLIT
                 || reason == CreatureSpawnEvent.SpawnReason.REINFORCEMENTS

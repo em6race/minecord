@@ -162,12 +162,12 @@ public class RiptideMode implements FunMode, Listener {
         // 3. Частинки вихору
         Location loc = player.getLocation().add(0, 1, 0);
         player.getWorld().spawnParticle(Particle.SWEEP_ATTACK, loc, 2, 0.2, 0.2, 0.2, 0.0);
-        player.getWorld().spawnParticle(Particle.WATER_SPLASH, loc, 25, 0.4, 0.4, 0.4, 0.1);
+        player.getWorld().spawnParticle(Particle.SPLASH, loc, 25, 0.4, 0.4, 0.4, 0.1);
         player.getWorld().spawnParticle(Particle.CLOUD, loc, 8, 0.3, 0.3, 0.3, 0.05);
 
         // 4. Витрата міцності предмета
         if (player.getGameMode() != GameMode.CREATIVE && durabilityCost > 0) {
-            int unbreaking = item.getEnchantmentLevel(Enchantment.DURABILITY);
+            int unbreaking = item.getEnchantmentLevel(Enchantment.UNBREAKING);
             boolean takeDamage = true;
             if (unbreaking > 0) {
                 if (ThreadLocalRandom.current().nextInt(unbreaking + 1) != 0) {
@@ -239,7 +239,7 @@ public class RiptideMode implements FunMode, Listener {
                 Location currentLoc = player.getLocation();
                 // Частинки сліду під час польоту
                 if (ticks % 2 == 0) {
-                    player.getWorld().spawnParticle(Particle.WATER_SPLASH, currentLoc.add(0, 0.5, 0), 6, 0.2, 0.2, 0.2, 0.05);
+                    player.getWorld().spawnParticle(Particle.SPLASH, currentLoc.add(0, 0.5, 0), 6, 0.2, 0.2, 0.2, 0.05);
                 }
 
                 for (Entity entity : player.getNearbyEntities(1.5, 1.5, 1.5)) {
